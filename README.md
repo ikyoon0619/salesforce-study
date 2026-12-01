@@ -16,10 +16,16 @@ assets/js/quiz.js     퀴즈 엔진 (셔플, 채점, 해설, 결과)
 assets/js/store.js    학습 기록 저장 (localStorage)
 assets/js/format.js   텍스트 escape, **굵게** / `코드` / [링크](https://...) 변환
 data/certs.json       자격증 목록
-data/pab.json         Platform App Builder 콘텐츠와 문제
+data/pab.json         Platform App Builder 콘텐츠와 기본 문제
+data/questions/pab/   Platform App Builder 섹션별 추가 문제 (pab.json의 questionFiles)
 tools/validate.py     콘텐츠 JSON 검사기
+tools/qtext.py        간단한 텍스트 형식으로 쓴 문제를 JSON으로 변환
 netlify.toml          Netlify 배포 설정
 ```
+
+## 퀴즈 모드
+
+퀴즈 화면(`#/c/<cert>/quiz`)의 **퀴즈 만들기**에서 섹션(여러 개), 문제 수(10/20/30/60/전부), 문제 고르기(전체 / 안 푼 문제 / 아직 못 맞힌 문제 / 오답노트 문제)를 골라 시작합니다. 문제와 보기 순서는 매번 섞이고, 채점 후 보기별 해설이 나옵니다. 결과 화면에서 틀린 문제의 해설을 다시 보고 바로 다시 풀 수 있습니다. 숫자 키로 보기를 고르고 Enter로 채점/다음으로 넘어갈 수 있습니다. 풀이 기록은 브라우저(localStorage)에만 저장됩니다.
 
 ## 로컬에서 실행
 
@@ -50,6 +56,14 @@ python3 tools/validate.py
   "explain": "전체 해설",
   "notes": ["A가 틀린 이유", "B가 맞는 이유", "C가 틀린 이유", "D가 틀린 이유"]
 }
+```
+
+문제가 많으면 자격증 JSON에 `"questionFiles": ["data/questions/pab/fundamentals.json", ...]`를 두고 섹션별 파일(문제 배열)로 나눕니다. 사이트와 검사기가 `questions`에 합쳐서 읽습니다.
+
+문제를 새로 쓸 때는 `tools/qtext.py`의 텍스트 형식(`@ id`, 본문, `- 오답 | 이유`, `+ 정답 | 이유`, `> 해설`)으로 쓰고 변환하면 편합니다.
+
+```bash
+python3 tools/qtext.py business-logic 새문제.txt data/questions/pab/business-logic-2.json
 ```
 
 `answer`에 번호가 2개 이상이면 복수 정답 문제("2개를 고르세요")로 표시됩니다. 보기 순서는 화면에서 매번 섞입니다.

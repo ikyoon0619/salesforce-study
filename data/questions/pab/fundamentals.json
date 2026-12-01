@@ -1,0 +1,1146 @@
+[
+ {
+  "id": "fu-101",
+  "section": "fundamentals",
+  "q": "다음 요구사항 중 선언형(declarative) 기능만으로 해결하기 어려워 코드(programmatic)가 필요한 것은?",
+  "options": [
+   "수백만 건의 레코드에 복잡한 계산을 하면서 외부 시스템과 정교한 트랜잭션 제어가 필요한 경우",
+   "Opportunity 금액이 1억 이상이면 관리자에게 알림",
+   "Case가 닫히면 설문 레코드 생성",
+   "Account 화면에 Contact 수 표시"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "시험 원칙: \"Clicks before code\". 요구사항을 Formula, Validation Rule, Flow, Lightning App Builder로 해결할 수 있으면 그것이 정답입니다.",
+  "notes": [
+   "Apex(배치·비동기)가 알맞은 대표 사례입니다.",
+   "Record-Triggered Flow로 가능합니다.",
+   "Flow로 가능합니다.",
+   "Flow나 리포트, 관련 목록으로 해결할 수 있습니다."
+  ]
+ },
+ {
+  "id": "fu-102",
+  "section": "fundamentals",
+  "q": "코드 없이 해결 가능한 요구사항 2개를 고르세요.",
+  "options": [
+   "특정 조건에서만 레코드 페이지에 컴포넌트 보이기",
+   "레코드 저장 시 다른 오브젝트 레코드 생성",
+   "완전히 새로운 커스텀 UI 위젯(외부 차트 라이브러리 사용) 만들기",
+   "외부 시스템이 호출할 커스텀 REST 엔드포인트 만들기"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "\"외부가 호출하는 API\", \"완전히 새로운 UI 컴포넌트\", \"복잡한 트랜잭션 제어\"는 코드 영역입니다.",
+  "notes": [
+   "Lightning App Builder의 Component Visibility로 가능합니다.",
+   "Record-Triggered Flow로 가능합니다.",
+   "Lightning Web Component 개발이 필요합니다.",
+   "Apex REST가 필요합니다."
+  ]
+ },
+ {
+  "id": "fu-103",
+  "section": "fundamentals",
+  "q": "AgentExchange 앱 설치를 검토할 때 권장 순서로 가장 알맞은 것은?",
+  "options": [
+   "리뷰·평점·보안 검토 여부를 확인 → Sandbox(또는 Trial)에 먼저 설치해 테스트 → Production 설치",
+   "Production에 바로 설치하고 문제가 생기면 제거한다",
+   "앱 설명만 보고 Unmanaged로 설치한다",
+   "앱을 설치하려면 Change Set을 만들어야 한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "AgentExchange(예전 AppExchange)에 올라온 앱은 Salesforce 보안 검토(Security Review)를 통과했지만, 조직 요구사항에 맞는지는 직접 테스트해야 합니다.",
+  "notes": [
+   "운영 영향을 줄이는 순서입니다.",
+   "데이터·구성에 영향이 생길 수 있습니다.",
+   "설치 방식은 앱 제공자가 정하며 검증 없이 설치하면 위험합니다.",
+   "설치 링크로 설치합니다."
+  ]
+ },
+ {
+  "id": "fu-104",
+  "section": "fundamentals",
+  "q": "AgentExchange에서 Managed Package를 설치할 때 접근 권한을 줄 대상 옵션으로 옳은 것은?",
+  "options": [
+   "Install for Admins Only, Install for All Users, Install for Specific Profiles",
+   "Install for Roles Only",
+   "Install for Queues",
+   "Install for Public Groups Only"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "실무에서는 \"Admins Only\"로 설치 후 Permission Set으로 필요한 사용자에게만 접근을 주는 방식이 안전합니다.",
+  "notes": [
+   "설치 시 앱 접근 범위를 고릅니다.",
+   "Role 기준 옵션은 없습니다.",
+   "없습니다.",
+   "없습니다."
+  ]
+ },
+ {
+  "id": "fu-105",
+  "section": "fundamentals",
+  "q": "AgentExchange에서 제공되는 것의 종류로 옳은 것 2개를 고르세요.",
+  "options": [
+   "Managed Package로 된 앱과 Lightning 컴포넌트",
+   "컨설팅 파트너(Consultants)와 전문 서비스",
+   "Salesforce 계정 비밀번호 재설정 도구",
+   "Production org 복제 서비스"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "AgentExchange에는 Agentforce 관련 Action, Topic, 템플릿 같은 에이전트 구성 요소도 올라옵니다.",
+  "notes": [
+   "설치 가능한 앱·컴포넌트가 있습니다.",
+   "구현 파트너를 찾을 수 있습니다.",
+   "제공되지 않습니다.",
+   "Sandbox 기능입니다."
+  ]
+ },
+ {
+  "id": "fu-106",
+  "section": "fundamentals",
+  "q": "Account OWD가 Private이고 Role Hierarchy가 설정되어 있습니다. \"Grant Access Using Hierarchies\"에 대한 설명으로 옳은 것은?",
+  "options": [
+   "표준 오브젝트는 항상 켜져 있고 끌 수 없으며, 커스텀 오브젝트는 끌 수 있다",
+   "모든 오브젝트에서 끌 수 있다",
+   "커스텀 오브젝트는 항상 꺼져 있다",
+   "이 옵션은 Profile에서 설정한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "경영진도 보면 안 되는 민감 데이터(예: 내부 조사 기록)를 커스텀 오브젝트로 만들고 이 옵션을 끄는 시나리오가 나옵니다.",
+  "notes": [
+   "끄면 상위 Role도 하위 사용자의 레코드를 자동으로 보지 못합니다.",
+   "표준 오브젝트는 끌 수 없습니다.",
+   "기본값은 켜짐입니다.",
+   "Sharing Settings에서 오브젝트별로 설정합니다."
+  ]
+ },
+ {
+  "id": "fu-107",
+  "section": "fundamentals",
+  "q": "OWD의 역할로 옳은 것은?",
+  "options": [
+   "오브젝트별로 사용자가 다른 사람 소유 레코드에 대해 기본적으로 갖는 가장 제한적인 접근 수준을 정한다",
+   "사용자가 오브젝트를 만들 수 있는지 정한다",
+   "필드별 읽기·편집 권한을 정한다",
+   "레코드 페이지 배치를 정한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "설계 원칙: OWD를 가장 제한적으로 두고 Role Hierarchy, Sharing Rule, Team, Manual Sharing으로 넓힙니다. 공유로 권한을 \"줄일\" 수는 없습니다.",
+  "notes": [
+   "공유 모델의 바닥(baseline)입니다.",
+   "오브젝트 권한(Profile/Permission Set)입니다.",
+   "Field-Level Security입니다.",
+   "Page Layout입니다."
+  ]
+ },
+ {
+  "id": "fu-108",
+  "section": "fundamentals",
+  "q": "Case OWD를 \"Public Read/Write/Transfer\"로 설정할 수 있는 이유는?",
+  "options": [
+   "Lead와 Case에서만 제공되는 OWD 수준으로, 모든 사용자가 레코드를 보고·편집하고 소유자를 바꿀 수 있게 한다",
+   "모든 오브젝트에 있는 기본 옵션이다",
+   "Case를 Queue에 배정하려면 반드시 필요하다",
+   "Experience Cloud 사이트 사용자 전용 옵션이다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "기타 특수 OWD: Contact/Detail의 Controlled by Parent, Price Book의 Use/View Only 등.",
+  "notes": [
+   "다른 오브젝트에는 없는 옵션입니다.",
+   "Lead와 Case 전용입니다.",
+   "Queue 배정과 무관합니다.",
+   "내부 OWD 옵션입니다."
+  ]
+ },
+ {
+  "id": "fu-109",
+  "section": "fundamentals",
+  "q": "영업 담당자 Kim이 자신이 소유한 특정 Opportunity 하나를 다른 팀의 Lee에게 일시적으로 공유하려 합니다. OWD는 Private입니다. 가장 간단한 방법은?",
+  "options": [
+   "Manual Sharing (레코드의 Sharing 버튼)",
+   "Criteria-Based Sharing Rule",
+   "OWD를 Public Read Only로 바꾼다",
+   "Lee의 Profile에 View All Data를 준다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Manual Sharing은 레코드 소유자가 바뀌면 제거됩니다. Opportunity는 Opportunity Team으로 팀 단위 공유도 할 수 있습니다.",
+  "notes": [
+   "레코드 소유자나 상위 Role 사용자가 개별 레코드를 특정 사용자·그룹과 공유합니다.",
+   "조건에 맞는 모든 레코드를 공유하는 규칙이라 일회성 개별 공유에는 과합니다.",
+   "모든 Opportunity가 공개됩니다.",
+   "과도한 권한입니다."
+  ]
+ },
+ {
+  "id": "fu-110",
+  "section": "fundamentals",
+  "q": "Owner-Based Sharing Rule과 Criteria-Based Sharing Rule의 차이로 옳은 것은?",
+  "options": [
+   "Owner-Based는 소유자의 Role·Group 기준, Criteria-Based는 레코드 필드 값 기준으로 공유한다",
+   "Owner-Based는 쓰기 권한만, Criteria-Based는 읽기 권한만 줄 수 있다",
+   "Criteria-Based Sharing Rule은 Formula 필드를 조건으로 쓸 수 있다",
+   "Owner-Based Sharing Rule은 Public Group에 공유할 수 없다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Criteria-Based 조건에 쓸 수 없는 필드: Formula, Lookup 필드의 부모 값 등. 이런 경우 일반 필드에 값을 저장해 조건으로 씁니다.",
+  "notes": [
+   "공유 기준이 다릅니다.",
+   "둘 다 Read Only 또는 Read/Write를 줄 수 있습니다.",
+   "Formula 필드는 Criteria-Based 조건으로 쓸 수 없습니다.",
+   "Public Group, Role, Role and Subordinates 등에 공유할 수 있습니다."
+  ]
+ },
+ {
+  "id": "fu-111",
+  "section": "fundamentals",
+  "q": "Restriction Rule은 어떤 상황에 쓰나요?",
+  "options": [
+   "사용자가 이미 접근 권한을 가진 레코드 중 일부만 보이도록 \"보이는 범위를 좁힐\" 때",
+   "사용자에게 추가 레코드 접근을 줄 때",
+   "필드를 숨길 때",
+   "로그인 시간을 제한할 때"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "\"OWD는 Public인데 특정 사용자에게만 일부 레코드를 숨기고 싶다\" → Restriction Rule을 떠올리세요.",
+  "notes": [
+   "공유와 반대로 가시성을 제한합니다. (지원 오브젝트: 커스텀 오브젝트, Contract, Event, Task 등)",
+   "Sharing Rule의 역할입니다.",
+   "Field-Level Security입니다.",
+   "Profile의 Login Hours입니다."
+  ]
+ },
+ {
+  "id": "fu-112",
+  "section": "fundamentals",
+  "q": "Account Team에 대한 설명으로 옳은 것 2개를 고르세요.",
+  "options": [
+   "Account별로 여러 사용자를 팀원으로 추가하고 역할(Team Role)과 접근 수준을 지정한다",
+   "사용자는 Default Account Team을 정해 자신이 소유한 Account에 자동으로 추가되게 할 수 있다",
+   "Account Team은 모든 오브젝트에서 쓸 수 있다",
+   "Account Team은 OWD보다 더 제한적으로 만들 수 있다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Team으로 Account를 공유하면 관련 Opportunity, Case, Contact 접근 수준도 함께 지정할 수 있습니다.",
+  "notes": [
+   "Account 단위 협업 공유입니다.",
+   "반복 설정을 줄입니다.",
+   "Account Team, Opportunity Team, Case Team만 있습니다.",
+   "공유는 권한을 넓힐 뿐입니다."
+  ]
+ },
+ {
+  "id": "fu-113",
+  "section": "fundamentals",
+  "q": "사용자가 Opportunity를 볼 수 있으면 그 Opportunity의 부모 Account에 대해 최소한 읽기 접근을 갖게 되는 공유를 무엇이라 하나요?",
+  "options": [
+   "Implicit Sharing (암묵적 공유, Parent implicit sharing)",
+   "Manual Sharing",
+   "Criteria-Based Sharing",
+   "Restriction Rule"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "반대 방향(Account 소유자 → 자식 레코드 접근)도 Implicit Sharing의 일종(Child implicit)입니다.",
+  "notes": [
+   "Account의 자식(Opportunity, Case, Contact)에 접근 가능하면 부모 Account에 Read 접근을 얻습니다.",
+   "사용자가 직접 공유하는 방식입니다.",
+   "조건 기반 규칙입니다.",
+   "접근을 좁히는 규칙입니다."
+  ]
+ },
+ {
+  "id": "fu-114",
+  "section": "fundamentals",
+  "q": "여러 Profile의 사용자 15명에게 Opportunity 삭제 권한을 추가로 주려 합니다. 가장 알맞은 방법은?",
+  "options": [
+   "Delete 권한을 담은 Permission Set을 만들어 15명에게 할당한다",
+   "각 Profile에 Delete 권한을 준다",
+   "15명을 위한 Profile을 새로 만든다",
+   "Sharing Rule로 삭제 권한을 준다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "권장: 최소 권한의 Profile + 필요한 권한은 Permission Set / Permission Set Group.",
+  "notes": [
+   "Profile을 바꾸지 않고 권한을 추가합니다.",
+   "그 Profile의 다른 사용자에게도 권한이 생깁니다.",
+   "Profile이 늘어나 관리가 어려워집니다.",
+   "공유는 레코드 접근 수준(Read/Edit)을 다루며 삭제 오브젝트 권한을 주지 않습니다."
+  ]
+ },
+ {
+  "id": "fu-115",
+  "section": "fundamentals",
+  "q": "Permission Set Group에 Muting Permission Set을 추가하는 이유는?",
+  "options": [
+   "그룹에 포함된 Permission Set이 주는 권한 중 일부를 그 그룹 안에서만 빼기 위해",
+   "사용자를 그룹에서 자동으로 제거하기 위해",
+   "Profile 권한을 제거하기 위해",
+   "그룹 이름을 숨기기 위해"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "예: \"Sales Ops\" 그룹에 여러 Permission Set을 묶되 Export Reports 권한만 빼고 싶을 때.",
+  "notes": [
+   "원래 Permission Set을 고치지 않고 특정 권한을 제외합니다.",
+   "할당과 무관합니다.",
+   "Muting은 그룹 안의 Permission Set 권한만 뺍니다.",
+   "관련 없습니다."
+  ]
+ },
+ {
+  "id": "fu-116",
+  "section": "fundamentals",
+  "q": "Opportunity에 대해 \"Modify All\" 오브젝트 권한을 가진 사용자에 대한 설명으로 옳은 것은?",
+  "options": [
+   "공유 설정과 관계없이 모든 Opportunity를 보고, 수정하고, 삭제할 수 있다",
+   "모든 오브젝트의 모든 레코드를 수정할 수 있다",
+   "Opportunity 필드 정의를 수정할 수 있다",
+   "Field-Level Security를 무시하고 숨겨진 필드를 볼 수 있다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "View All / Modify All = 특정 오브젝트, View All Data / Modify All Data = 모든 오브젝트.",
+  "notes": [
+   "오브젝트 수준의 공유 우회 권한입니다.",
+   "그것은 Modify All Data(시스템 권한)입니다.",
+   "메타데이터 수정은 Customize Application 권한입니다.",
+   "FLS는 여전히 적용됩니다."
+  ]
+ },
+ {
+  "id": "fu-117",
+  "section": "fundamentals",
+  "q": "일반 사용자가 Salary__c 필드를 리포트에서도 볼 수 없게 하려 합니다. 무엇을 설정하나요?",
+  "options": [
+   "Field-Level Security에서 해당 Profile/Permission Set의 Read 권한을 끈다",
+   "Page Layout에서 필드를 제거한다",
+   "Validation Rule로 조회를 막는다",
+   "필드를 Restricted Picklist로 바꾼다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "\"어디서도 보이면 안 됨\" → FLS, \"화면에서만 정리\" → Page Layout / Dynamic Forms.",
+  "notes": [
+   "FLS는 화면, 리포트, 검색, API, List View 모두에 적용됩니다.",
+   "레이아웃에서만 숨겨지고 리포트·API로는 볼 수 있습니다.",
+   "Validation Rule은 조회를 막지 못합니다.",
+   "값 제한일 뿐 가시성과 무관합니다."
+  ]
+ },
+ {
+  "id": "fu-118",
+  "section": "fundamentals",
+  "q": "User Access Policy로 해결할 수 있는 것 2개를 고르세요.",
+  "options": [
+   "Department = \"Support\"인 새 사용자가 생기면 자동으로 Support Permission Set Group과 Queue 멤버십을 준다",
+   "Profile 기반 권한을 Permission Set 기반으로 옮기는 일회성 일괄 할당",
+   "사용자의 Profile을 회수(Revoke)한다",
+   "레코드 단위 공유 규칙을 만든다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Active 정책은 사용자 생성/수정 시점에 조건을 새로 만족하는 사용자에게 적용되며, 이미 조건을 만족하던 기존 사용자에게 소급 적용되지 않습니다.",
+  "notes": [
+   "Active(자동) 정책의 대표 용도입니다.",
+   "Manual 정책으로 Apply Policy를 눌러 적용합니다.",
+   "Profile은 회수할 수 없습니다 (사용자에게 항상 1개 필요).",
+   "Sharing Rule의 역할입니다."
+  ]
+ },
+ {
+  "id": "fu-119",
+  "section": "fundamentals",
+  "q": "퇴사한 사용자를 처리할 때의 설명으로 옳은 것은?",
+  "options": [
+   "사용자는 삭제할 수 없고 비활성화(Deactivate)하며, 비활성화가 바로 안 되면 우선 Freeze로 로그인을 막는다",
+   "사용자를 삭제하면 소유 레코드도 모두 삭제된다",
+   "Freeze하면 라이선스가 반환된다",
+   "비활성화하면 그 사용자가 소유한 레코드가 삭제된다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "비활성화가 막히는 흔한 이유: Default Lead/Case Owner, 승인 프로세스의 지정 승인자, Custom Hierarchy 필드 참조 등.",
+  "notes": [
+   "라이선스는 비활성화해야 회수됩니다.",
+   "사용자는 삭제할 수 없습니다.",
+   "Freeze는 로그인만 막고 라이선스는 그대로입니다.",
+   "레코드는 남습니다. 필요하면 소유자를 이전합니다."
+  ]
+ },
+ {
+  "id": "fu-120",
+  "section": "fundamentals",
+  "q": "특정 Profile 사용자가 회사 사무실 네트워크에서만 로그인하도록 제한하려 합니다. 무엇을 설정하나요?",
+  "options": [
+   "Profile의 Login IP Ranges",
+   "Org 전체 Network Access(Trusted IP Ranges)만 설정한다",
+   "Login Hours",
+   "Field-Level Security"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Network Access(조직 수준) = 인증 절차 생략 범위, Profile Login IP Ranges = 그 밖은 차단.",
+  "notes": [
+   "지정 범위 밖에서는 로그인이 거부됩니다.",
+   "Trusted IP Range는 범위 밖 로그인 시 인증 확인을 요구할 뿐 차단하지 않습니다.",
+   "시간대 제한입니다.",
+   "필드 접근 제어입니다."
+  ]
+ },
+ {
+  "id": "fu-121",
+  "section": "fundamentals",
+  "q": "지역 지점 매니저가 자기 지점 사용자들의 비밀번호 재설정과 사용자 생성만 할 수 있게 하고, 전체 관리자 권한은 주지 않으려 합니다. 무엇을 쓰나요?",
+  "options": [
+   "Delegated Administration (위임 관리 그룹)",
+   "System Administrator Profile 할당",
+   "Manual Sharing",
+   "Login As"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Delegated Admin은 커스텀 오브젝트 관리 위임도 일부 지원합니다.",
+  "notes": [
+   "지정한 Role 계층의 사용자 관리와 일부 Profile 할당 등 제한된 관리 작업을 위임합니다.",
+   "과도한 권한입니다.",
+   "레코드 공유입니다.",
+   "다른 사용자로 로그인하는 기능입니다."
+  ]
+ },
+ {
+  "id": "fu-122",
+  "section": "fundamentals",
+  "q": "사용자에게 로그인 문제가 있어 관리자가 사용자 화면을 직접 보고 확인하려 합니다. 어떤 기능인가요?",
+  "options": [
+   "Login As (사용자가 Grant Login Access를 줬거나, 관리자가 조직 설정에서 관리자 로그인 허용을 켠 경우)",
+   "Freeze User",
+   "Reset Password",
+   "Delegated Administration"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Login As로 한 작업은 Setup Audit Trail에 기록됩니다.",
+  "notes": [
+   "관리자가 사용자 입장에서 문제를 재현합니다.",
+   "로그인을 막는 기능입니다.",
+   "비밀번호 재설정입니다.",
+   "관리 위임 기능입니다."
+  ]
+ },
+ {
+  "id": "fu-123",
+  "section": "fundamentals",
+  "q": "Queue에 대한 설명으로 옳은 것 2개를 고르세요.",
+  "options": [
+   "Queue는 레코드를 소유할 수 있어 팀이 처리할 작업을 모아 두는 데 쓴다",
+   "Queue 멤버는 Queue가 소유한 레코드에 접근하고 자기에게 가져올(Accept) 수 있다",
+   "Queue는 모든 오브젝트에 쓸 수 있다",
+   "Queue 멤버는 Profile 권한과 관계없이 모든 필드를 볼 수 있다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Public Group은 공유 대상 묶음, Queue는 레코드 소유자 역할이라는 점을 구분하세요.",
+  "notes": [
+   "예: 미배정 Lead, Case.",
+   "팀 단위 작업 분배입니다.",
+   "지원 오브젝트(Lead, Case, 커스텀 오브젝트 등)만 가능하며, Master-Detail Detail 오브젝트는 불가합니다.",
+   "FLS와 오브젝트 권한은 그대로 적용됩니다."
+  ]
+ },
+ {
+  "id": "fu-124",
+  "section": "fundamentals",
+  "q": "Public Group에 대한 설명으로 옳은 것은?",
+  "options": [
+   "사용자, Role, Role and Subordinates, 다른 Public Group을 묶어 Sharing Rule, Manual Sharing, 폴더 공유 대상 등으로 쓴다",
+   "레코드를 소유할 수 있다",
+   "오브젝트 권한을 준다",
+   "모든 사용자에게 자동으로 포함된다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Role 구조가 바뀌어도 \"Role and Subordinates\"로 묶으면 자동으로 반영됩니다.",
+  "notes": [
+   "공유 대상의 묶음입니다.",
+   "레코드 소유는 Queue입니다.",
+   "권한은 Profile/Permission Set입니다.",
+   "멤버를 지정합니다 (All Internal Users 같은 기본 그룹은 별도)."
+  ]
+ },
+ {
+  "id": "fu-125",
+  "section": "fundamentals",
+  "q": "리포트 형식(Report Format)과 용도를 바르게 짝지은 것은?",
+  "options": [
+   "Joined: 서로 다른 리포트 타입의 데이터를 블록으로 나란히 비교",
+   "Tabular: 행과 열 두 기준으로 그룹화",
+   "Summary: 그룹이 없는 단순 목록",
+   "Matrix: 여러 리포트 타입을 합친다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Tabular(목록) → Summary(행 그룹) → Matrix(행+열 그룹) → Joined(여러 블록).",
+  "notes": [
+   "예: Opportunity 블록과 Case 블록을 Account 기준으로 비교.",
+   "그것은 Matrix입니다.",
+   "그것은 Tabular입니다.",
+   "그것은 Joined입니다."
+  ]
+ },
+ {
+  "id": "fu-126",
+  "section": "fundamentals",
+  "q": "대시보드 차트 컴포넌트의 원본으로 쓸 수 없는 리포트는?",
+  "options": [
+   "그룹이 없는 Tabular 리포트 (행 수 제한 없이)",
+   "Summary 리포트",
+   "Matrix 리포트",
+   "그룹이 하나 있는 Summary 리포트"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "대시보드 원본은 Summary 또는 Matrix가 기본입니다.",
+  "notes": [
+   "차트는 그룹화된 데이터가 필요합니다. Tabular는 행 제한을 걸면 표/측정 컴포넌트로만 쓸 수 있습니다.",
+   "쓸 수 있습니다.",
+   "쓸 수 있습니다.",
+   "쓸 수 있습니다."
+  ]
+ },
+ {
+  "id": "fu-127",
+  "section": "fundamentals",
+  "q": "리포트에서 레코드마다 \"Amount × Probability\"를 계산한 열을 추가하고 싶습니다. 필드를 새로 만들지 않으려면?",
+  "options": [
+   "Row-Level Formula",
+   "Summary Formula",
+   "Bucket Field",
+   "Cross Filter"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "그룹별 비율(예: 그룹 Amount 합계 ÷ 전체 합계)은 Summary Formula입니다.",
+  "notes": [
+   "리포트 안에서 레코드 단위 계산 열을 만듭니다 (리포트당 1개).",
+   "그룹·전체 합계 수준 계산입니다.",
+   "값을 범주로 묶습니다.",
+   "관련 레코드 존재 여부로 거릅니다."
+  ]
+ },
+ {
+  "id": "fu-128",
+  "section": "fundamentals",
+  "q": "Account별 Closed Won 비율(Won 건수 ÷ 전체 건수)을 그룹 수준에서 보고 싶습니다. 어떤 리포트 기능인가요?",
+  "options": [
+   "Summary Formula (Custom Summary Formula)",
+   "Row-Level Formula",
+   "Bucket Field",
+   "Report Type"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Summary Formula 예: Opportunity.Won:SUM / RowCount (Won이 Checkbox 숫자로 합산되는 경우).",
+  "notes": [
+   "RowCount, 합계 등 집계 값으로 그룹 수준 계산을 합니다.",
+   "각 레코드 단위 계산입니다.",
+   "범주화 기능입니다.",
+   "데이터 범위 정의입니다."
+  ]
+ },
+ {
+  "id": "fu-129",
+  "section": "fundamentals",
+  "q": "\"Case가 하나 이상 있는 Contact\" 목록을 리포트로 만들려 합니다. 가장 알맞은 방법 2개를 고르세요.",
+  "options": [
+   "Contacts 리포트에 Cross Filter \"Contacts with Cases\"를 추가한다",
+   "\"Contacts with Cases\" 관계(A records must have B records) 리포트 타입을 사용한다",
+   "Contacts 리포트에 Bucket Field를 추가한다",
+   "Row-Level Formula로 Case 수를 센다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "\"B가 없는 A\"는 Cross Filter의 without 조건 또는 \"may or may not\" 리포트 타입 + 필터로 만듭니다.",
+  "notes": [
+   "관련 레코드가 있는 부모만 거릅니다.",
+   "내부 조인처럼 Case가 있는 Contact만 나옵니다.",
+   "범주화일 뿐입니다.",
+   "자식 레코드를 셀 수 없습니다."
+  ]
+ },
+ {
+  "id": "fu-130",
+  "section": "fundamentals",
+  "q": "Custom Report Type의 관계 설정에서 \"A records may or may not have related B records\"를 고르면 어떤 결과가 나오나요?",
+  "options": [
+   "B가 없는 A 레코드도 리포트에 포함된다 (외부 조인처럼)",
+   "B가 있는 A만 나온다",
+   "B 레코드만 나온다",
+   "A와 B가 같은 오브젝트여야 한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Custom Report Type은 Primary Object와 최대 3개의 관련 오브젝트(총 4개)를 연결합니다.",
+  "notes": [
+   "관련 레코드가 없어도 A가 나옵니다.",
+   "그것은 \"must have\"입니다.",
+   "A가 기준입니다.",
+   "관계가 있는 다른 오브젝트입니다."
+  ]
+ },
+ {
+  "id": "fu-131",
+  "section": "fundamentals",
+  "q": "Custom Report Type에 대한 설명으로 옳은 것 2개를 고르세요.",
+  "options": [
+   "리포트에서 쓸 수 있는 필드를 고르고, 다른 관련 오브젝트의 필드를 Lookup으로 추가(Add fields related via lookup)할 수 있다",
+   "Deployment Status가 Deployed여야 일반 사용자가 리포트를 만들 때 고를 수 있다",
+   "한 번 저장하면 Primary Object를 바꿀 수 있다",
+   "Report Type을 만들면 데이터가 복사된다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Report Type은 \"어떤 레코드와 필드를 리포트할 수 있는지\"를 정하는 틀입니다.",
+  "notes": [
+   "리포트 작성자가 볼 필드를 정리합니다.",
+   "In Development 상태는 관리자 등 일부만 봅니다.",
+   "Primary Object는 저장 후 바꿀 수 없습니다.",
+   "데이터는 복사되지 않습니다."
+  ]
+ },
+ {
+  "id": "fu-132",
+  "section": "fundamentals",
+  "q": "영업 관리자들이 같은 대시보드를 보되 각자 자신의 팀 데이터만 보게 하려 합니다. 무엇을 쓰나요?",
+  "options": [
+   "Dynamic Dashboard (Run as logged-in user)",
+   "Dashboard Running User를 System Administrator로 지정",
+   "관리자마다 대시보드를 복사한다",
+   "Report Subscription"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Dynamic Dashboard는 에디션별 개수 제한이 있습니다. 대안으로 Dashboard Filter를 함께 쓰기도 합니다.",
+  "notes": [
+   "보는 사람의 권한으로 데이터가 표시됩니다.",
+   "모든 사람이 관리자 권한의 데이터를 보게 됩니다.",
+   "유지보수가 어렵습니다.",
+   "메일 발송 기능입니다."
+  ]
+ },
+ {
+  "id": "fu-133",
+  "section": "fundamentals",
+  "q": "대시보드 하나를 지역별로 바꿔 보고 싶습니다. 지역마다 대시보드를 따로 만들지 않으려면?",
+  "options": [
+   "Dashboard Filter를 추가한다 (예: Billing State)",
+   "Bucket Field를 대시보드에 추가한다",
+   "Dynamic Dashboard로 바꾼다",
+   "리포트 폴더를 지역별로 나눈다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "필터로 쓰는 필드는 대시보드 컴포넌트의 원본 리포트들에 있어야 합니다.",
+  "notes": [
+   "보는 사람이 필터 값을 골라 같은 대시보드를 다르게 봅니다 (필터는 최대 3개).",
+   "Bucket은 리포트 기능입니다.",
+   "사용자 권한 기준이지 지역 선택 기능이 아닙니다.",
+   "대시보드 하나로 해결되지 않습니다."
+  ]
+ },
+ {
+  "id": "fu-134",
+  "section": "fundamentals",
+  "q": "리포트 폴더 공유 수준 중 \"폴더의 리포트를 보고 수정·삭제하며, 폴더 공유 설정도 관리할 수 있는\" 수준은?",
+  "options": [
+   "Manager",
+   "Viewer",
+   "Editor",
+   "Owner"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "폴더 접근은 리포트를 볼 수 있는 문이고, 실제 데이터는 사용자의 레코드 접근 권한으로 다시 걸러집니다.",
+  "notes": [
+   "폴더 공유 관리까지 가능합니다.",
+   "보기만 가능합니다.",
+   "리포트를 보고 수정·이동할 수 있지만 폴더 공유 설정은 관리하지 못합니다.",
+   "폴더 공유 수준 이름이 아닙니다."
+  ]
+ },
+ {
+  "id": "fu-135",
+  "section": "fundamentals",
+  "q": "매주 월요일 오전 8시에 영업 리포트 결과를 팀원들 메일함으로 보내고, 조건(예: 파이프라인 1억 미만)일 때만 보내고 싶습니다. 무엇을 쓰나요?",
+  "options": [
+   "Report Subscription (조건 설정 포함)",
+   "Reporting Snapshot",
+   "Dashboard Filter",
+   "Data Export"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "대시보드도 구독(Subscribe)할 수 있습니다.",
+  "notes": [
+   "일정과 조건에 따라 리포트 결과를 이메일로 보냅니다.",
+   "결과를 레코드로 저장합니다.",
+   "화면 필터입니다.",
+   "데이터 백업입니다."
+  ]
+ },
+ {
+  "id": "fu-136",
+  "section": "fundamentals",
+  "q": "지난 3개월 동안 Opportunity Amount와 Close Date가 어떻게 바뀌어 왔는지(어제와 오늘 비교 등) 리포트로 보고 싶습니다. Custom Object를 만들지 않고 할 수 있는 기능은?",
+  "options": [
+   "Historical Trend Reporting",
+   "Reporting Snapshot",
+   "Field History Tracking 리포트만으로 금액 변화 추세 차트를 바로 그린다",
+   "Joined Report"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Historical Trend Reporting은 Opportunity, Case, Forecast Item, 커스텀 오브젝트 등에서 쓸 수 있습니다.",
+  "notes": [
+   "지원 오브젝트의 선택 필드 변화를 최근 기간 동안 비교합니다.",
+   "Custom Object에 저장하는 방식입니다.",
+   "변경 기록은 보이지만 추세 비교 기능은 Historical Trend Reporting입니다.",
+   "블록 결합 형식입니다."
+  ]
+ },
+ {
+  "id": "fu-137",
+  "section": "fundamentals",
+  "q": "리포트 결과가 Lightning 리포트 실행 화면에 다 나오지 않고 잘려 보입니다. 모든 행을 받는 방법은?",
+  "options": [
+   "리포트를 Export(Details Only)해 파일로 받는다",
+   "리포트 형식을 Joined로 바꾼다",
+   "Dashboard로 만든다",
+   "Bucket Field를 추가한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "많은 행을 보기보다 그룹·필터로 필요한 정보만 요약하는 것이 리포트 설계 원칙입니다.",
+  "notes": [
+   "Lightning 화면 표시는 최대 2,000행이지만 Export는 전체 결과를 받습니다.",
+   "행 제한이 풀리지 않습니다.",
+   "요약을 보여 줄 뿐입니다.",
+   "범주화일 뿐입니다."
+  ]
+ },
+ {
+  "id": "fu-138",
+  "section": "fundamentals",
+  "q": "대시보드에 \"이번 분기 목표 대비 달성률\"을 한 숫자와 색 구간으로 크게 보여 주려 합니다. 알맞은 컴포넌트는?",
+  "options": [
+   "Gauge",
+   "Table",
+   "Funnel",
+   "Scatter"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "단일 숫자만 크게 보여 주려면 Metric, 목표 대비 위치는 Gauge입니다.",
+  "notes": [
+   "목표 대비 단일 값을 구간(빨강/노랑/초록)으로 보여 줍니다.",
+   "여러 행을 보여 줍니다.",
+   "단계별 흐름을 보여 줍니다.",
+   "두 값의 상관관계를 보여 줍니다."
+  ]
+ },
+ {
+  "id": "fu-139",
+  "section": "fundamentals",
+  "q": "Lightning Report Builder에서 Summary 리포트의 그룹 수준에 대한 설명으로 옳은 것은?",
+  "options": [
+   "Summary 리포트는 행 그룹을 최대 3단계까지, Matrix는 행 2단계 + 열 2단계까지 만들 수 있다",
+   "Summary 리포트는 그룹을 하나만 만들 수 있다",
+   "Matrix는 열 그룹만 만들 수 있다",
+   "그룹 수는 제한이 없다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "그룹은 차트와 Summary Formula의 기준이 됩니다.",
+  "notes": [
+   "리포트 형식별 그룹 한도입니다.",
+   "3단계까지 가능합니다.",
+   "행과 열 모두 가능합니다.",
+   "제한이 있습니다."
+  ]
+ },
+ {
+  "id": "fu-140",
+  "section": "fundamentals",
+  "q": "Salesforce DX의 Scratch Org에 대한 설명으로 옳은 것 2개를 고르세요.",
+  "options": [
+   "소스 기반 개발을 위한 임시 org로, 설정 파일(project-scratch-def.json)로 기능과 설정을 정의해 빠르게 만든다",
+   "Dev Hub org에서 생성·관리한다",
+   "Production 데이터를 모두 복사한다",
+   "Sandbox처럼 Production에서 새로 고침(refresh)한다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Scratch Org + 소스 제어(Git) + CLI가 Package Development Model의 핵심 도구입니다.",
+  "notes": [
+   "일정 기간(최대 30일) 후 만료됩니다.",
+   "Dev Hub가 Scratch Org와 패키지를 소유합니다.",
+   "데이터 없이 빈 상태로 시작합니다 (필요하면 샘플 데이터를 넣음).",
+   "Sandbox와 다른 개념입니다."
+  ]
+ },
+ {
+  "id": "fu-141",
+  "section": "fundamentals",
+  "q": "Salesforce DX 도구 구성으로 옳은 것은?",
+  "options": [
+   "Salesforce CLI, VS Code용 Salesforce Extensions, 소스 제어(Git), Dev Hub, Scratch Org",
+   "Data Loader, Data Import Wizard, Schema Builder",
+   "Change Set, Outbound Connection",
+   "Report Builder, Dashboard Builder"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Salesforce DX의 핵심 변화: 진실의 원천(source of truth)이 org가 아니라 소스 제어 저장소입니다.",
+  "notes": [
+   "소스 기반 개발 환경의 구성 요소입니다.",
+   "데이터·스키마 도구입니다.",
+   "예전 org 기반 배포 도구입니다.",
+   "분석 도구입니다."
+  ]
+ },
+ {
+  "id": "fu-142",
+  "section": "fundamentals",
+  "q": "App Launcher에 새 Lightning 앱을 만들 때 설정할 수 있는 것 2개를 고르세요.",
+  "options": [
+   "앱의 Navigation Items(탭)와 Navigation Style(Standard 또는 Console)",
+   "앱을 볼 수 있는 User Profiles와 Utility Bar",
+   "앱의 OWD",
+   "앱 전용 Validation Rule"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "앱은 탭과 화면 구성의 묶음이고, 데이터 접근 권한을 주지 않습니다.",
+  "notes": [
+   "앱에서 보일 탭과 탐색 방식입니다.",
+   "접근 대상과 하단 도구 모음을 정합니다.",
+   "공유 설정은 오브젝트 단위입니다.",
+   "Validation Rule은 오브젝트에 만듭니다."
+  ]
+ },
+ {
+  "id": "fu-143",
+  "section": "fundamentals",
+  "q": "Lightning 앱의 Navigation Bar에서 사용자가 직접 할 수 있는 일은?",
+  "options": [
+   "앱 설정이 허용하면 탭 순서를 바꾸고 개인 항목(자주 쓰는 레코드, List View 등)을 추가한다",
+   "다른 사용자의 탭 구성을 바꾼다",
+   "오브젝트 권한을 바꾼다",
+   "앱의 Profile 할당을 바꾼다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "관리자는 앱 설정에서 사용자 탐색 표시줄 개인화를 비활성화할 수 있습니다.",
+  "notes": [
+   "\"Personalize Nav Bar\" 기능입니다.",
+   "개인 설정만 바꿉니다.",
+   "권한은 관리자가 설정합니다.",
+   "관리자 설정입니다."
+  ]
+ },
+ {
+  "id": "fu-144",
+  "section": "fundamentals",
+  "q": "커스텀 오브젝트 Travel_Request__c를 만들었는데 사용자가 App Launcher에서 찾을 수 없습니다. 가장 가능성 높은 원인 2개를 고르세요.",
+  "options": [
+   "오브젝트에 대한 Custom Tab이 없거나 탭 표시 설정(Tab Settings)이 Hidden이다",
+   "사용자 Profile/Permission Set에 해당 오브젝트 Read 권한이 없다",
+   "오브젝트에 Validation Rule이 없어서다",
+   "오브젝트에 레코드가 하나도 없어서다"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "새 오브젝트를 만들면 \"탭 + 앱에 추가 + 권한(오브젝트·필드)\" 세 가지를 함께 챙기세요.",
+  "notes": [
+   "탭이 있어야 App Launcher와 탐색에 나타납니다.",
+   "권한이 없으면 오브젝트가 보이지 않습니다.",
+   "관계없습니다.",
+   "레코드 수와 관계없습니다."
+  ]
+ },
+ {
+  "id": "fu-145",
+  "section": "fundamentals",
+  "q": "Account의 OWD가 Private일 때, 상위 Role의 사용자가 하위 Role 사용자 소유 레코드를 볼 수 있는 이유는?",
+  "options": [
+   "Role Hierarchy에 따라 상위 Role은 하위 Role 사용자가 소유하거나 공유받은 레코드에 같은 접근을 얻기 때문이다",
+   "Profile이 System Administrator라서만 가능하다",
+   "Sharing Rule이 자동으로 생성되기 때문이다",
+   "Field-Level Security 때문이다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Role Hierarchy는 조직도와 정확히 같을 필요는 없고 \"데이터 접근 계층\"으로 설계합니다.",
+  "notes": [
+   "계층 기반 공유입니다.",
+   "Role 계층만으로 가능합니다.",
+   "자동 생성되지 않습니다.",
+   "FLS는 필드 접근입니다."
+  ]
+ },
+ {
+  "id": "fu-146",
+  "section": "fundamentals",
+  "q": "Opportunity의 OWD는 Private입니다. 영업 지원팀(Role이 여러 곳에 흩어진 사용자 8명)이 \"Stage = Negotiation\"인 모든 Opportunity를 편집해야 합니다. 가장 알맞은 방법은?",
+  "options": [
+   "8명을 Public Group으로 묶고 Stage 조건의 Criteria-Based Sharing Rule로 Read/Write 공유한다",
+   "8명에게 Modify All Data를 준다",
+   "OWD를 Public Read/Write로 바꾼다",
+   "각 Opportunity에 Manual Sharing을 한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "\"조건에 맞는 레코드 + 특정 사람들\" = Criteria-Based Sharing Rule + Public Group.",
+  "notes": [
+   "조건 + 그룹 공유입니다.",
+   "모든 데이터에 대한 과도한 권한입니다.",
+   "모든 사용자에게 열립니다.",
+   "레코드가 늘어나면 유지가 불가능합니다."
+  ]
+ },
+ {
+  "id": "fu-147",
+  "section": "fundamentals",
+  "q": "External Organization-Wide Default(외부 OWD)에 대한 설명으로 옳은 것은?",
+  "options": [
+   "Experience Cloud 사이트의 외부 사용자에 대한 기본 접근 수준을 내부 OWD와 따로 정하며, 내부 OWD보다 더 넓을 수 없다",
+   "외부 OWD는 항상 내부보다 넓어야 한다",
+   "외부 OWD는 Field-Level Security를 대신한다",
+   "외부 OWD는 내부 사용자에게도 적용된다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "파트너·고객 포털이 나오면 External OWD와 Sharing Set을 떠올리세요.",
+  "notes": [
+   "외부 사용자를 더 엄격히 제한합니다.",
+   "같거나 더 제한적이어야 합니다.",
+   "레코드 수준 설정입니다.",
+   "외부 사용자에게만 적용됩니다."
+  ]
+ },
+ {
+  "id": "fu-148",
+  "section": "fundamentals",
+  "q": "보안 설정을 검토하던 중 관리자가 \"어떤 사용자가 이 레코드에 왜 접근할 수 있는지\" 확인하려 합니다. 무엇을 쓰나요?",
+  "options": [
+   "레코드의 Sharing Hierarchy(또는 Sharing 버튼 → Why can this user access?) 확인",
+   "Login History",
+   "Setup Audit Trail",
+   "Schema Builder"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "사용자 수준에서는 User Access Summary(사용자 상세의 View Summary)로 사용자가 가진 권한 출처를 확인할 수 있습니다.",
+  "notes": [
+   "레코드 접근 이유(소유, 계층, 공유 규칙 등)를 보여 줍니다.",
+   "로그인 기록입니다.",
+   "Setup 변경 기록입니다.",
+   "데이터 모델 도구입니다."
+  ]
+ },
+ {
+  "id": "fu-149",
+  "section": "fundamentals",
+  "q": "Profile과 Permission Set 중 Profile에만 있는(사용자당 하나로 정해지는) 설정으로 가장 알맞은 것은?",
+  "options": [
+   "Login Hours와 Login IP Ranges, 기본 Record Type과 Page Layout 할당",
+   "오브젝트 CRUD 권한",
+   "Field-Level Security",
+   "Apex Class 접근"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "권한(Permissions)은 Permission Set 중심으로 옮기고, Profile은 로그인 제한·레이아웃·기본값 같은 사용자당 하나인 설정에 집중하는 것이 권장 방향입니다.",
+  "notes": [
+   "이런 설정은 Profile 기준입니다.",
+   "Permission Set에도 있습니다.",
+   "Permission Set에도 있습니다.",
+   "Permission Set에도 있습니다."
+  ]
+ },
+ {
+  "id": "fu-150",
+  "section": "fundamentals",
+  "q": "Opportunity에 \"View All\" 권한이 있는 사용자에 대한 설명으로 옳은 것은?",
+  "options": [
+   "공유 설정과 관계없이 모든 Opportunity를 볼 수 있지만, 편집은 공유·소유 조건에 따른다",
+   "모든 오브젝트를 볼 수 있다",
+   "모든 Opportunity를 삭제할 수 있다",
+   "숨겨진 필드(FLS 없음)도 볼 수 있다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "최근에는 \"View All Fields\" 오브젝트 권한(해당 오브젝트 모든 필드 읽기)도 있으니 View All(레코드)과 구분하세요.",
+  "notes": [
+   "View All은 읽기만 넓힙니다.",
+   "Opportunity에만 해당합니다.",
+   "삭제는 Modify All 수준입니다.",
+   "FLS는 그대로 적용됩니다."
+  ]
+ },
+ {
+  "id": "fu-151",
+  "section": "fundamentals",
+  "q": "Salesforce에서 사용자 라이선스(User License)와 Permission Set License에 대한 설명으로 옳은 것은?",
+  "options": [
+   "User License는 사용자가 쓸 수 있는 기본 기능 범위를 정하고, Permission Set License는 추가 기능을 Permission Set으로 줄 수 있게 한다",
+   "Permission Set License만 있으면 User License는 필요 없다",
+   "라이선스는 Role에 할당한다",
+   "라이선스는 OWD를 바꾼다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "예: Salesforce Platform 라이선스 사용자는 Opportunity 같은 일부 CRM 오브젝트를 쓸 수 없습니다.",
+  "notes": [
+   "라이선스가 권한의 상한을 정합니다.",
+   "모든 사용자에게 User License가 필요합니다.",
+   "사용자에게 할당합니다.",
+   "공유와 관계없습니다."
+  ]
+ },
+ {
+  "id": "fu-152",
+  "section": "fundamentals",
+  "q": "Lightning Experience에서 사용자가 같은 List View를 동료와 함께 쓰려 합니다. List View 공개 범위 설정으로 옳은 것은?",
+  "options": [
+   "만든 사람만, 모든 사용자, 특정 그룹·Role 사용자에게 보이도록 공유할 수 있다",
+   "List View는 항상 개인용이다",
+   "List View를 공유하면 레코드 접근 권한도 함께 주어진다",
+   "List View는 Report로만 공유한다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "List View에서도 차트, Kanban, 인라인 편집을 쓸 수 있습니다.",
+  "notes": [
+   "공유 List View를 만들려면 Manage Public List Views 권한이 필요합니다.",
+   "공유할 수 있습니다.",
+   "레코드 접근은 공유 모델이 정합니다.",
+   "List View 자체를 공유할 수 있습니다."
+  ]
+ },
+ {
+  "id": "fu-153",
+  "section": "fundamentals",
+  "q": "Account에 대한 접근이 필요하지 않은 사용자가 관련 Opportunity를 소유하고 있어 Account 이름을 볼 수 있습니다. 왜 그런가요?",
+  "options": [
+   "Opportunity를 소유하면 부모 Account에 대한 Read 접근이 Implicit Sharing으로 주어지기 때문이다",
+   "모든 사용자에게 Account Modify All이 있기 때문이다",
+   "Account OWD는 무조건 Public이기 때문이다",
+   "Opportunity Team에 자동 추가되기 때문이다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "Implicit Sharing은 Account와 그 자식(Opportunity, Case, Contact)에 적용되는 기본 공유입니다.",
+  "notes": [
+   "자식 레코드 접근이 부모 읽기 접근을 줍니다.",
+   "그렇게 설정할 이유가 없습니다.",
+   "Private로 설정할 수 있습니다.",
+   "관련 없습니다."
+  ]
+ },
+ {
+  "id": "fu-154",
+  "section": "fundamentals",
+  "q": "여러 국가의 지사 사용자들이 같은 org를 씁니다. 각 지사 데이터는 지사 사용자만 보고, 본사 임원은 모든 지사 데이터를 봐야 합니다. 가장 알맞은 기본 설계는?",
+  "options": [
+   "OWD를 Private로 두고, Role Hierarchy를 본사 임원 → 지사 관리자 → 지사 직원으로 설계한다",
+   "OWD를 Public Read/Write로 두고 Restriction Rule을 모든 오브젝트에 만든다",
+   "지사마다 다른 org를 만든다",
+   "모든 사용자에게 View All Data를 준다"
+  ],
+  "answer": [
+   0
+  ],
+  "explain": "지사 간 협업이 필요하면 그 위에 Sharing Rule을 추가합니다.",
+  "notes": [
+   "계층으로 위쪽은 아래 데이터를 자동으로 봅니다.",
+   "지원 오브젝트가 제한적이고 기본 설계가 거꾸로입니다.",
+   "통합 요구와 맞지 않습니다.",
+   "요구에 어긋납니다."
+  ]
+ }
+]

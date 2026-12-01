@@ -10,7 +10,7 @@
 //   #/c/:cert/m/:note           Trailhead 모듈 노트
 //   #/c/:cert/exam              실전 모의고사
 import { store } from './store.js';
-import { runQuiz } from './quiz.js';
+import { runQuiz, shuffle } from './quiz.js';
 import { esc, inline, crumb, codeBlock } from './format.js';
 import { renderNote } from './notes.js';
 import { renderExamIntro, leaveExam } from './exam.js';
@@ -43,7 +43,22 @@ async function getCert(id) {
   const reg = await getRegistry();
   const entry = reg.certs.find((c) => c.id === id);
   if (!entry || !entry.file) return null;
-  return getJSON(entry.file);
+  return loadCertFile(entry.file);
+}
+
+// 문제가 많아지면 자격증 JSON의 questionFiles 로 나눠 둔다. 처음 한 번만 합친다.
+const merged = new Map();
+function loadCertFile(file) {
+  if (!merged.has(file)) {
+    merged.set(
+      file,
+      getJSON(file).then(async (cert) => {
+        const extra = await Promise.all((cert.questionFiles ?? []).map((f) => getJSON(f)));
+        return { ...cert, questions: [...cert.questions, ...extra.flat()] };
+      })
+    );
+  }
+  return merged.get(file);
 }
 
 // ---------- 라우터 ----------
@@ -53,7 +68,7 @@ function parse() {
 }
 
 async function route() {
-  const [kind, certId, sub, arg, arg2] = parse();
+  const [kind, certId, sub, arg, ...rest] = parse();
   leaveExam();
   try {
     if (!kind) return await renderHome();
@@ -63,6 +78,7 @@ async function route() {
     if (!sub) return renderOverview(cert);
     if (sub === 's' && arg) return renderSection(cert, arg);
     if (sub === 'quiz' && !arg) return renderQuizPicker(cert);
+    if (sub === 'quiz' && arg === 'set') return renderCustomQuiz(cert, rest);
     if (sub === 'quiz') return renderQuiz(cert, arg);
     if (sub === 'review' && arg === 'quiz') return renderReviewQuiz(cert);
     if (sub === 'review') return renderReview(cert);
@@ -194,7 +210,7 @@ async function renderHome() {
           <p>${esc(entry.note ?? '')}</p>
         </div>`;
       }
-      const cert = await getJSON(entry.file);
+      const cert = await loadCertFile(entry.file);
       const total = cert.sections.length;
       const done = store.doneCount(cert.id);
       const last = store.attempts(cert.id)[0];
@@ -410,30 +426,113 @@ async function renderModuleNote(cert, noteId) {
 }
 
 // ---------- 퀴즈 ----------
+// 퀴즈 필터: 풀이 기록을 보고 문제를 고른다.
+const QUIZ_FILTERS = [
+  ['all', '전체 문제'],
+  ['new', '안 푼 문제만'],
+  ['weak', '아직 못 맞힌 문제 (안 풀었거나 마지막에 틀림)'],
+  ['wrong', '오답노트 문제만'],
+];
+const QUIZ_COUNTS = ['10', '20', '30', '60', 'all'];
+
+function filterQuestions(cert, sectionIds, filter) {
+  const wanted = new Set(sectionIds);
+  const wrong = new Set(store.wrongIds(cert.id));
+  return cert.questions.filter((q) => {
+    if (!wanted.has(q.section)) return false;
+    const st = store.stat(cert.id, q.id);
+    if (filter === 'new') return !st;
+    if (filter === 'weak') return !st || !st.last;
+    if (filter === 'wrong') return wrong.has(q.id);
+    return true;
+  });
+}
+
+function sectionProgress(cert, sectionId) {
+  const qs = sectionQuestions(cert, sectionId);
+  let seen = 0;
+  let right = 0;
+  for (const q of qs) {
+    const st = store.stat(cert.id, q.id);
+    if (!st) continue;
+    seen += 1;
+    if (st.last) right += 1;
+  }
+  return { total: qs.length, seen, right };
+}
+
 function renderQuizPicker(cert) {
   setNav(cert, 'quiz');
   setTitle(`${cert.name} 퀴즈`);
-  const cards = cert.sections
+  const prefs = store.prefs(cert.id);
+  const withQs = cert.sections.filter((s) => sectionQuestions(cert, s.id).length);
+  const picked = new Set(prefs.sections?.length ? prefs.sections : withQs.map((s) => s.id));
+  const count = QUIZ_COUNTS.includes(prefs.count) ? prefs.count : '20';
+  const filter = QUIZ_FILTERS.some(([k]) => k === prefs.filter) ? prefs.filter : 'all';
+
+  const sectionBoxes = withQs
     .map((s) => {
-      const n = sectionQuestions(cert, s.id).length;
-      return n
-        ? `<a href="#/c/${cert.id}/quiz/${s.id}"><strong>${esc(s.title)}</strong><span class="count">${n}문제 · 비중 ${s.weight}%</span></a>`
-        : `<div><strong>${esc(s.title)}</strong><span class="count">문제 작성 중</span></div>`;
+      const p = sectionProgress(cert, s.id);
+      return `<label class="pick-box">
+        <input type="checkbox" name="sec" value="${s.id}" ${picked.has(s.id) ? 'checked' : ''}>
+        <span><strong>${esc(s.title)}</strong>
+        <span class="count">${p.total}문제 · 비중 ${s.weight}% · 푼 문제 ${p.seen}</span></span>
+      </label>`;
     })
     .join('');
+  const progressRows = withQs
+    .map((s) => {
+      const p = sectionProgress(cert, s.id);
+      const pct = p.seen ? Math.round((p.right / p.seen) * 100) : 0;
+      return `<tr><th scope="row"><a href="#/c/${cert.id}/quiz/${s.id}">${esc(s.title)}</a></th>
+        <td class="mono">${p.seen} / ${p.total}</td>
+        <td class="mono">${p.seen ? `<span class="meter"><span class="${pct >= cert.exam.passPercent ? 'ok' : 'low'}" style="width:${pct}%"></span></span>${pct}%` : '-'}</td></tr>`;
+    })
+    .join('');
+
   const recent = store.attempts(cert.id).slice(0, 5);
-  const scopeName = (scope) => (scope === 'all' ? '전체' : scope === 'review' ? '오답노트' : scope === 'exam' ? '모의고사' : cert.sections.find((s) => s.id === scope)?.title ?? scope);
+  const scopeName = (scope) =>
+    scope === 'all' ? '전체' : scope === 'review' ? '오답노트' : scope === 'exam' ? '모의고사' : scope === 'custom' ? '직접 만든 퀴즈' : scope === 'retry' ? '틀린 문제 다시' : cert.sections.find((s) => s.id === scope)?.title ?? scope;
+  const wrongN = store.wrongIds(cert.id).length;
   app.innerHTML = `
     <div class="content">
       <header><p class="eyebrow">${esc(cert.name)}</p><h1>퀴즈</h1>
-        <p class="lead">문제와 보기 순서는 매번 섞여요. 실제 시험처럼 복수 정답 문제는 고를 개수가 정해져 있고, 전부 맞혀야 정답입니다.</p></header>
+        <p class="lead">문제 ${cert.questions.length}개. 문제와 보기 순서는 매번 섞여요. 복수 정답 문제는 고를 개수가 정해져 있고, 전부 맞혀야 정답입니다 (부분 점수 없음).</p></header>
+      <form class="block builder" id="builder">
+        <h2>퀴즈 만들기</h2>
+        <fieldset>
+          <legend>섹션 <button class="linkish" type="button" id="toggle-all">전체 선택/해제</button></legend>
+          <div class="pick-grid">${sectionBoxes}</div>
+        </fieldset>
+        <div class="builder-row">
+          <fieldset>
+            <legend>문제 수</legend>
+            <div class="seg">${QUIZ_COUNTS.map((c) => `<label><input type="radio" name="count" value="${c}" ${c === count ? 'checked' : ''}><span>${c === 'all' ? '전부' : `${c}문제`}</span></label>`).join('')}</div>
+          </fieldset>
+          <fieldset>
+            <legend>문제 고르기</legend>
+            <div class="filter-list">${QUIZ_FILTERS.map(([k, label]) => `<label><input type="radio" name="filter" value="${k}" ${k === filter ? 'checked' : ''}> ${esc(label)}</label>`).join('')}</div>
+          </fieldset>
+        </div>
+        <div class="row builder-go">
+          <span class="muted" id="pool" aria-live="polite"></span>
+          <button class="btn btn-primary" type="submit" id="go">시작하기</button>
+        </div>
+      </form>
       <section class="block">
-        <h2>범위 선택</h2>
+        <h2>바로 시작</h2>
         <div class="quiz-pick">
           <a href="#/c/${cert.id}/exam"><strong>실전 모의고사</strong><span class="count">${cert.exam.questions}문제 · ${cert.exam.minutes}분 · 비중대로</span></a>
           <a href="#/c/${cert.id}/quiz/all"><strong>전체 섞어서</strong><span class="count">${cert.questions.length}문제</span></a>
-          ${cards}
+          ${wrongN ? `<a href="#/c/${cert.id}/review/quiz"><strong>오답 다시 풀기</strong><span class="count">${wrongN}문제</span></a>` : ''}
         </div>
+      </section>
+      <section class="block">
+        <h2>섹션별 진도</h2>
+        <p class="muted">정답률은 푼 문제 중 마지막 시도에서 맞힌 비율입니다. 합격선 ${cert.exam.passPercent}%를 넘으면 초록색이에요.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>섹션 (누르면 섹션 전체 풀기)</th><th>푼 문제</th><th>정답률</th></tr></thead>
+          <tbody>${progressRows}</tbody></table></div>
       </section>
       ${
         recent.length
@@ -448,6 +547,37 @@ function renderQuizPicker(cert) {
           : ''
       }
     </div>`;
+
+  const form = app.querySelector('#builder');
+  const read = () => ({
+    sections: [...form.querySelectorAll('input[name="sec"]:checked')].map((i) => i.value),
+    count: form.querySelector('input[name="count"]:checked').value,
+    filter: form.querySelector('input[name="filter"]:checked').value,
+  });
+  const update = () => {
+    const v = read();
+    const n = filterQuestions(cert, v.sections, v.filter).length;
+    const take = v.count === 'all' ? n : Math.min(n, Number(v.count));
+    form.querySelector('#pool').textContent = v.sections.length
+      ? `조건에 맞는 문제 ${n}개${n ? ` 중 ${take}개를 풉니다` : ''}`
+      : '섹션을 하나 이상 고르세요';
+    form.querySelector('#go').disabled = !n;
+  };
+  form.addEventListener('change', update);
+  form.querySelector('#toggle-all').addEventListener('click', () => {
+    const boxes = [...form.querySelectorAll('input[name="sec"]')];
+    const on = !boxes.every((b) => b.checked);
+    boxes.forEach((b) => (b.checked = on));
+    update();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = read();
+    store.setPrefs(cert.id, v);
+    const secs = v.sections.length === withQs.length ? 'all' : v.sections.join(',');
+    location.hash = `#/c/${cert.id}/quiz/set/${secs}/${v.count}/${v.filter}`;
+  });
+  update();
 }
 
 function renderQuiz(cert, scope) {
@@ -459,6 +589,21 @@ function renderQuiz(cert, scope) {
   const title = isAll ? `${cert.name} 전체 퀴즈` : `${section.title} 퀴즈`;
   setTitle(title);
   runQuiz(app, { cert, questions, scope, title, backHref: isAll ? `#/c/${cert.id}/quiz` : `#/c/${cert.id}/s/${scope}` });
+}
+
+/** #/c/:cert/quiz/set/:sections/:count/:filter  (sections = all 또는 a,b,c) */
+function renderCustomQuiz(cert, [secs = 'all', count = '20', filter = 'all']) {
+  setNav(cert, 'quiz');
+  const valid = new Set(cert.sections.map((s) => s.id));
+  const sectionIds = secs === 'all' ? [...valid] : secs.split(',').filter((id) => valid.has(id));
+  if (!sectionIds.length || !QUIZ_FILTERS.some(([k]) => k === filter)) return notFound();
+  const pool = filterQuestions(cert, sectionIds, filter);
+  const n = count === 'all' ? pool.length : Math.max(1, Number(count) || 20);
+  const questions = shuffle(pool).slice(0, n);
+  const label = sectionIds.length === 1 ? cert.sections.find((s) => s.id === sectionIds[0]).title : sectionIds.length === valid.size ? '전체 섹션' : `${sectionIds.length}개 섹션`;
+  const title = `${label} 퀴즈`;
+  setTitle(title);
+  runQuiz(app, { cert, questions, scope: 'custom', title, backHref: `#/c/${cert.id}/quiz` });
 }
 
 function renderExam(cert) {
