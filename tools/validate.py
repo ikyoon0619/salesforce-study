@@ -17,10 +17,26 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_READY_KEYS = ("summary", "concepts")
 
 
+def load_cert(path: Path) -> dict:
+    """자격증 JSON을 읽고 questionFiles 에 나눠 둔 문제를 questions 에 합친다 (사이트와 같은 방식)."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for f in data.get("questionFiles", []):
+        qpath = ROOT / f
+        if qpath.exists():
+            extra = json.loads(qpath.read_text(encoding="utf-8"))
+            if not isinstance(extra, list):
+                raise SystemExit(f"{f}: 문제 파일은 JSON 배열이어야 함")
+            data["questions"] = data.get("questions", []) + extra
+    return data
+
+
 def check_cert(path: Path) -> list[str]:
     errors: list[str] = []
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = load_cert(path)
     name = path.name
+    for f in data.get("questionFiles", []):
+        if not (ROOT / f).exists():
+            errors.append(f"{name}: questionFiles 파일 없음 {f}")
 
     for key in ("id", "name", "exam", "sections", "questions"):
         if key not in data:
@@ -136,7 +152,7 @@ def main() -> int:
             errors.append(f"{entry['id']}: 파일 없음 {entry['file']}")
             continue
         errors += check_cert(path)
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = load_cert(path)
         per = {s["id"]: 0 for s in data["sections"]}
         for q in data["questions"]:
             per[q["section"]] = per.get(q["section"], 0) + 1

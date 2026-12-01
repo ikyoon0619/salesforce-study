@@ -3787,5 +3787,12 @@
     "title": "Prepare for Your Salesforce Platform App Builder Certification",
     "url": "https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-platform-app-builder-certification",
     "hours": "약 39시간 20분"
-  }
+  },
+  "questionFiles": [
+    "data/questions/pab/fundamentals.json",
+    "data/questions/pab/data-modeling.json",
+    "data/questions/pab/business-logic.json",
+    "data/questions/pab/user-interface.json",
+    "data/questions/pab/app-deployment.json"
+  ]
 }

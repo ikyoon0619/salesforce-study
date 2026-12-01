@@ -33,9 +33,11 @@ function save() {
 /** @returns {CertState} */
 function cert(certId) {
   if (!state.certs[certId]) {
-    state.certs[certId] = { done: {}, wrong: {}, attempts: [], trail: {} };
+    state.certs[certId] = { done: {}, wrong: {}, attempts: [], trail: {}, stats: {}, prefs: {} };
   }
   state.certs[certId].trail ??= {};
+  state.certs[certId].stats ??= {};
+  state.certs[certId].prefs ??= {};
   return state.certs[certId];
 }
 
@@ -63,6 +65,10 @@ export const store = {
   /** 문제를 맞혔는지 틀렸는지 기록. 틀리면 오답노트에 넣고, 오답노트에 있던 문제를 맞히면 뺀다. */
   recordAnswer(certId, questionId, correct) {
     const c = cert(certId);
+    const st = (c.stats[questionId] ??= { n: 0, ok: 0 });
+    st.n += 1;
+    if (correct) st.ok += 1;
+    st.last = Boolean(correct);
     if (correct) {
       delete c.wrong[questionId];
     } else {
@@ -76,6 +82,20 @@ export const store = {
   },
   wrongInfo(certId, questionId) {
     return cert(certId).wrong[questionId];
+  },
+
+  /** 문제별 풀이 기록: {n: 푼 횟수, ok: 맞힌 횟수, last: 마지막 정답 여부} 또는 undefined */
+  stat(certId, questionId) {
+    return cert(certId).stats[questionId];
+  },
+
+  /** 퀴즈 만들기 화면에서 마지막으로 고른 설정 */
+  prefs(certId) {
+    return cert(certId).prefs;
+  },
+  setPrefs(certId, value) {
+    cert(certId).prefs = { ...value };
+    save();
   },
 
   addAttempt(certId, scope, correct, total) {

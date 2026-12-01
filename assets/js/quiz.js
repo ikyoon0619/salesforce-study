@@ -42,7 +42,7 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
         <div class="quiz-head">
           <span>${esc(title)}</span>
           <div class="progress" aria-hidden="true"><span style="width:${(index / items.length) * 100}%"></span></div>
-          <span>${index + 1} / ${items.length}</span>
+          <span>${index + 1} / ${items.length}${results.length ? ` · 정답 ${results.filter((r) => r.correct).length}` : ''}</span>
         </div>
         <form class="question" id="qform" novalidate>
           <p class="eyebrow">${esc(sectionTitle[q.section] ?? '')}</p>
@@ -65,6 +65,7 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
             <a class="btn" href="${backHref}">그만하기</a>
             <button class="btn btn-primary" type="submit" id="submit" disabled>채점하기</button>
           </div>
+          <p class="kbd-hint">키보드: 숫자 1~${order.length}로 보기 선택, Enter로 채점/다음</p>
         </form>
       </div>`;
 
@@ -72,10 +73,32 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
     const submit = root.querySelector('#submit');
     const inputs = [...form.querySelectorAll('input[name="opt"]')];
 
-    form.addEventListener('change', () => {
+    const sync = () => {
       const n = inputs.filter((i) => i.checked).length;
       submit.disabled = multi ? n !== q.answer.length : n === 0;
-    });
+    };
+    form.addEventListener('change', sync);
+
+    // 키보드 단축키. 화면이 바뀌면(폼이 문서에서 빠지면) 스스로 해제한다.
+    const onKey = (e) => {
+      if (!document.body.contains(form)) {
+        document.removeEventListener('keydown', onKey);
+        return;
+      }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('a, button, textarea')) return;
+      const k = Number(e.key);
+      if (k >= 1 && k <= inputs.length && !form.classList.contains('answered')) {
+        const input = inputs[k - 1];
+        input.checked = multi ? !input.checked : true;
+        sync();
+        e.preventDefault();
+      } else if (e.key === 'Enter' && !submit.disabled) {
+        e.preventDefault();
+        document.removeEventListener('keydown', onKey);
+        form.requestSubmit();
+      }
+    };
+    document.addEventListener('keydown', onKey);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -85,7 +108,7 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
       }
       const selected = inputs.filter((i) => i.checked).map((i) => Number(i.value));
       const ok = isCorrect(selected, q.answer);
-      results.push({ q, correct: ok });
+      results.push({ q, correct: ok, sel: selected, order });
       store.recordAnswer(cert.id, q.id, ok);
       showFeedback(form, q, selected, ok);
       inputs.forEach((i) => (i.disabled = true));
@@ -163,19 +186,22 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
         </table></div>
         ${
           wrong.length
-            ? `<div class="stack"><h2 class="block-title">틀린 문제 ${wrong.length}개</h2>
-               <div class="review-list">${wrong
-                 .map((r) => `<div class="review-item"><span>${inline(r.q.q)}</span></div>`)
-                 .join('')}</div></div>`
+            ? `<div class="stack"><h2 class="block-title">틀린 문제 ${wrong.length}개 (눌러서 해설 보기)</h2>
+               <div class="exam-reviews">${wrong.map((r) => reviewCard(r, sectionTitle)).join('')}</div></div>`
             : '<p class="muted">모두 맞혔어요.</p>'
         }
         <div class="row">
-          <a class="btn btn-primary" href="#/c/${cert.id}/review">오답노트 보기</a>
-          <button class="btn" type="button" id="again">다시 풀기</button>
+          ${wrong.length ? `<button class="btn btn-primary" type="button" id="retry">틀린 ${wrong.length}문제 바로 다시 풀기</button>` : ''}
+          <button class="btn" type="button" id="again">같은 문제 다시 풀기</button>
+          <a class="btn" href="#/c/${cert.id}/review">오답노트</a>
           <a class="btn" href="${backHref}">돌아가기</a>
         </div>
       </div>`;
     root.querySelector('#again').addEventListener('click', () => runQuiz(root, { cert, questions, scope, title, backHref }));
+    root.querySelector('#retry')?.addEventListener('click', () =>
+      runQuiz(root, { cert, questions: wrong.map((r) => r.q), scope: 'retry', title: '틀린 문제 다시 풀기', backHref })
+    );
+    root.scrollIntoView({ block: 'start' });
   }
 
   if (!items.length) {
@@ -183,4 +209,27 @@ export function runQuiz(root, { cert, questions, scope, title, backHref }) {
     return;
   }
   renderQuestion();
+}
+
+/** 결과 화면용: 내가 고른 답, 정답, 보기별 해설을 접었다 펼 수 있는 카드로 그린다. */
+function reviewCard({ q, sel, order }, sectionTitle) {
+  const chosen = new Set(sel);
+  const opts = order
+    .map((orig, k) => {
+      const right = q.answer.includes(orig);
+      const cls = right ? 'is-correct' : chosen.has(orig) ? 'is-wrong' : '';
+      const mark = chosen.has(orig) ? ' (내 선택)' : '';
+      const note = q.notes?.[orig] ? `<div class="note">${right ? '정답 이유' : '오답 이유'}: ${inline(q.notes[orig])}</div>` : '';
+      return `<div class="option ${cls}"><span></span><span><span class="letter">${LETTERS[k]}.</span>${inline(q.options[orig])}${mark}</span>${note}</div>`;
+    })
+    .join('');
+  return `<details class="exam-review">
+    <summary><span class="tag bad">오답</span><span class="sum-q">${inline(q.q)}</span></summary>
+    <div class="question answered">
+      <p class="eyebrow">${esc(sectionTitle[q.section] ?? '')}</p>
+      <p class="stem">${inline(q.q)}</p>${codeBlock(q.code, q.lang)}
+      <div class="options">${opts}</div>
+      <div class="explain"><p>${inline(q.explain)}</p></div>
+    </div>
+  </details>`;
 }
